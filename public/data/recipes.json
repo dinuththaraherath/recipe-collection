@@ -1,0 +1,254 @@
+[
+  {
+    "id": "1",
+    "title": "Spaghetti Carbonara",
+    "cuisine": "Italian",
+    "difficulty": "Medium",
+    "prepMinutes": 25,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Spaghetti", "quantity": "400g" },
+      { "name": "Eggs", "quantity": "4" },
+      { "name": "Pancetta", "quantity": "150g" },
+      { "name": "Parmesan", "quantity": "100g" }
+    ],
+    "steps": [
+      "Boil pasta until al dente.",
+      "Fry pancetta until crisp.",
+      "Whisk eggs with grated parmesan.",
+      "Combine off heat and serve immediately."
+    ],
+    "createdAt": "2026-10-01T10:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "title": "Chicken Tikka Masala",
+    "cuisine": "Indian",
+    "difficulty": "Medium",
+    "prepMinutes": 45,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Chicken breast", "quantity": "600g" },
+      { "name": "Yoghurt", "quantity": "200g" },
+      { "name": "Tomato puree", "quantity": "400g" },
+      { "name": "Garam masala", "quantity": "2 tbsp" }
+    ],
+    "steps": [
+      "Marinate chicken in yoghurt and spices for 1 hour.",
+      "Grill until charred.",
+      "Simmer tomato puree with spices.",
+      "Add chicken and cook 10 minutes."
+    ],
+    "createdAt": "2026-10-02T10:00:00.000Z"
+  },
+  {
+    "id": "3",
+    "title": "Pad Thai",
+    "cuisine": "Thai",
+    "difficulty": "Hard",
+    "prepMinutes": 30,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Rice noodles", "quantity": "200g" },
+      { "name": "Tamarind paste", "quantity": "2 tbsp" },
+      { "name": "Peanuts", "quantity": "50g" },
+      { "name": "Eggs", "quantity": "2" }
+    ],
+    "steps": [
+      "Soak noodles in warm water.",
+      "Stir-fry tofu and egg.",
+      "Add noodles and sauce.",
+      "Top with peanuts and lime."
+    ],
+    "createdAt": "2026-10-03T10:00:00.000Z"
+  },
+  {
+    "id": "4",
+    "title": "Beef Tacos",
+    "cuisine": "Mexican",
+    "difficulty": "Easy",
+    "prepMinutes": 20,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Minced beef", "quantity": "500g" },
+      { "name": "Taco shells", "quantity": "8" },
+      { "name": "Lettuce", "quantity": "1 head" },
+      { "name": "Cheddar", "quantity": "100g" }
+    ],
+    "steps": [
+      "Brown the beef with spices.",
+      "Warm the shells.",
+      "Fill with beef, lettuce and cheese.",
+      "Serve immediately."
+    ],
+    "createdAt": "2026-10-04T10:00:00.000Z"
+  },
+  {
+    "id": "5",
+    "title": "Sushi Rolls",
+    "cuisine": "Japanese",
+    "difficulty": "Hard",
+    "prepMinutes": 60,
+    "servings": 3,
+    "ingredients": [
+      { "name": "Sushi rice", "quantity": "300g" },
+      { "name": "Nori sheets", "quantity": "6" },
+      { "name": "Salmon", "quantity": "200g" },
+      { "name": "Rice vinegar", "quantity": "3 tbsp" }
+    ],
+    "steps": [
+      "Cook and season rice.",
+      "Place nori on bamboo mat.",
+      "Spread rice and add fillings.",
+      "Roll tightly and slice."
+    ],
+    "createdAt": "2026-10-05T10:00:00.000Z"
+  },
+  {
+    "id": "6",
+    "title": "French Onion Soup",
+    "cuisine": "French",
+    "difficulty": "Medium",
+    "prepMinutes": 50,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Onions", "quantity": "6 large" },
+      { "name": "Beef stock", "quantity": "1L" },
+      { "name": "Baguette", "quantity": "1" },
+      { "name": "Gruyere", "quantity": "150g" }
+    ],
+    "steps": [
+      "Caramelise onions slowly.",
+      "Add stock and simmer.",
+      "Top with bread and cheese.",
+      "Grill until bubbly."
+    ],
+    "createdAt": "2026-10-06T10:00:00.000Z"
+  },
+  {
+    "id": "7",
+    "title": "Greek Salad",
+    "cuisine": "Greek",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Cucumber", "quantity": "1" },
+      { "name": "Tomatoes", "quantity": "3" },
+      { "name": "Feta", "quantity": "100g" },
+      { "name": "Olives", "quantity": "50g" }
+    ],
+    "steps": [
+      "Chop vegetables.",
+      "Add feta and olives.",
+      "Drizzle with olive oil.",
+      "Season and toss."
+    ],
+    "createdAt": "2026-10-07T10:00:00.000Z"
+  },
+  {
+    "id": "8",
+    "title": "Chicken Fried Rice",
+    "cuisine": "Chinese",
+    "difficulty": "Easy",
+    "prepMinutes": 15,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Cooked rice", "quantity": "300g" },
+      { "name": "Chicken", "quantity": "200g" },
+      { "name": "Soy sauce", "quantity": "2 tbsp" },
+      { "name": "Eggs", "quantity": "2" }
+    ],
+    "steps": [
+      "Scramble eggs and set aside.",
+      "Fry chicken.",
+      "Add rice and soy sauce.",
+      "Return eggs and mix."
+    ],
+    "createdAt": "2026-10-08T10:00:00.000Z"
+  },
+  {
+    "id": "9",
+    "title": "Beef Bourguignon",
+    "cuisine": "French",
+    "difficulty": "Hard",
+    "prepMinutes": 180,
+    "servings": 6,
+    "ingredients": [
+      { "name": "Beef chuck", "quantity": "1kg" },
+      { "name": "Red wine", "quantity": "750ml" },
+      { "name": "Carrots", "quantity": "3" },
+      { "name": "Pearl onions", "quantity": "200g" }
+    ],
+    "steps": [
+      "Brown beef in batches.",
+      "Add wine and vegetables.",
+      "Simmer 2.5 hours.",
+      "Serve with mash."
+    ],
+    "createdAt": "2026-10-09T10:00:00.000Z"
+  },
+  {
+    "id": "10",
+    "title": "Vegetable Curry",
+    "cuisine": "Indian",
+    "difficulty": "Easy",
+    "prepMinutes": 30,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Mixed vegetables", "quantity": "500g" },
+      { "name": "Coconut milk", "quantity": "400ml" },
+      { "name": "Curry powder", "quantity": "2 tbsp" },
+      { "name": "Spinach", "quantity": "100g" }
+    ],
+    "steps": [
+      "Fry spices.",
+      "Add vegetables and coconut milk.",
+      "Simmer 20 minutes.",
+      "Stir in spinach."
+    ],
+    "createdAt": "2026-10-10T10:00:00.000Z"
+  },
+  {
+    "id": "11",
+    "title": "Pancakes",
+    "cuisine": "American",
+    "difficulty": "Easy",
+    "prepMinutes": 15,
+    "servings": 3,
+    "ingredients": [
+      { "name": "Flour", "quantity": "200g" },
+      { "name": "Milk", "quantity": "250ml" },
+      { "name": "Eggs", "quantity": "2" },
+      { "name": "Baking powder", "quantity": "2 tsp" }
+    ],
+    "steps": [
+      "Whisk dry ingredients.",
+      "Add milk and eggs.",
+      "Cook in buttered pan.",
+      "Flip when bubbles form."
+    ],
+    "createdAt": "2026-10-11T10:00:00.000Z"
+  },
+  {
+    "id": "12",
+    "title": "Miso Soup",
+    "cuisine": "Japanese",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Miso paste", "quantity": "3 tbsp" },
+      { "name": "Dashi stock", "quantity": "1L" },
+      { "name": "Tofu", "quantity": "150g" },
+      { "name": "Spring onions", "quantity": "2" }
+    ],
+    "steps": [
+      "Heat dashi but do not boil.",
+      "Dissolve miso paste.",
+      "Add cubed tofu.",
+      "Garnish with spring onion."
+    ],
+    "createdAt": "2026-10-12T10:00:00.000Z"
+  }
+]
