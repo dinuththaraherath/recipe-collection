@@ -1,0 +1,1 @@
+export default function RecipeEditPage() { return <h1>Edit</h1>; }
