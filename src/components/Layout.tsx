@@ -5,16 +5,16 @@ export default function Layout() {
   const { user, token, logout } = useAuthStore();
 
   return (
-    <div className="app" style={{ padding: '20px', fontFamily: 'sans-serif' }}>
-      <header style={{ marginBottom: '20px', borderBottom: '2px solid #eee', paddingBottom: '10px' }}>
-        <nav aria-label="Main navigation" style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
-          <Link to="/" style={{ fontWeight: 'bold', fontSize: '1.2em' }}>Recipe Collection</Link>
+    <div className="app">
+      <header>
+        <nav aria-label="Main navigation">
+          <Link to="/" style={{ fontWeight: 'bold', fontSize: '1.1rem' }}>Recipe Collection</Link>
           <NavLink to="/recipes">Recipes</NavLink>
           {token ? (
             <>
-              <span style={{ marginLeft: 'auto' }}>Hi, {user}</span>
+              <span style={{ marginLeft: 'auto', color: '#64748b' }}>Hi, {user}</span>
               <NavLink to="/recipes/new">Add Recipe</NavLink>
-              <button onClick={logout} style={{ cursor: 'pointer' }}>Logout</button>
+              <button onClick={logout}>Logout</button>
             </>
           ) : (
             <NavLink to="/login" style={{ marginLeft: 'auto' }}>Login</NavLink>

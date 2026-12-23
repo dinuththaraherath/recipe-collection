@@ -42,7 +42,7 @@ export default function RecipeListPage() {
       {filtered.length === 0 ? (
         <EmptyState message="No recipes match your search." />
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem' }}>
+      <div className="recipe-grid">
           {filtered.map((r) => (
             <RecipeCard key={r.id} recipe={r} />
           ))}
