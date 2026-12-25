@@ -157,3 +157,11 @@ h1 {
   outline: 3px solid #2563eb;
   outline-offset: 2px;
 }
+.recipe-card-banner {
+  font-size: 3rem;
+  text-align: center;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
