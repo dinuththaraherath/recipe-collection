@@ -12,7 +12,7 @@ export default function HomePage() {
     }
   }, [recipes.length, setRecipes]);
 
-  const featured = recipes.slice(0, 3);
+  const featured = (recipes || []).filter(Boolean).slice(0, 3);
 
   return (
     <section>
@@ -26,7 +26,9 @@ export default function HomePage() {
         <p>Loading…</p>
       ) : (
         <div className="recipe-grid">
-          {featured.map((r) => <RecipeCard key={r.id} recipe={r} />)}
+          {featured.map((r) => (
+            <RecipeCard key={r.id} recipe={r} />
+          ))}
         </div>
       )}
     </section>

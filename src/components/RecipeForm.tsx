@@ -34,10 +34,13 @@ export default function RecipeForm({ initialData, onSubmit, submitLabel = 'Save'
   const removeStep = (i: number) => setSteps((p) => p.filter((_, idx) => idx !== i));
 
   const formData: Omit<Recipe, 'id' | 'createdAt'> = {
-    title, cuisine, difficulty,
+    title,
+    cuisine,
+    difficulty,
     prepMinutes: Number(prepMinutes),
     servings: Number(servings),
-    ingredients, steps,
+    ingredients,
+    steps,
   };
 
   const currentErrors = validateRecipe(formData);
@@ -55,15 +58,28 @@ export default function RecipeForm({ initialData, onSubmit, submitLabel = 'Save'
     <form onSubmit={handleSubmit} noValidate className="form-page">
       <div className="form-group">
         <label htmlFor="title">Title</label>
-        <input id="title" type="text" value={title} onChange={(e) => setTitle(e.target.value)} aria-invalid={!!errors.title} />
+        <input
+          id="title"
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          aria-invalid={!!errors.title}
+        />
         {errors.title && <p role="alert" className="field-error">{errors.title}</p>}
       </div>
 
       <div className="form-group">
         <label htmlFor="cuisine">Cuisine</label>
-        <select id="cuisine" value={cuisine} onChange={(e) => setCuisine(e.target.value)} aria-invalid={!!errors.cuisine}>
+        <select
+          id="cuisine"
+          value={cuisine}
+          onChange={(e) => setCuisine(e.target.value)}
+          aria-invalid={!!errors.cuisine}
+        >
           <option value="">-- Select cuisine --</option>
-          {CUISINES.map((c) => <option key={c} value={c}>{c}</option>)}
+          {CUISINES.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
         </select>
         {errors.cuisine && <p role="alert" className="field-error">{errors.cuisine}</p>}
       </div>
@@ -71,20 +87,38 @@ export default function RecipeForm({ initialData, onSubmit, submitLabel = 'Save'
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="difficulty">Difficulty</label>
-          <select id="difficulty" value={difficulty} onChange={(e) => setDifficulty(e.target.value as Difficulty)}>
-            {DIFFICULTIES.map((d) => <option key={d} value={d}>{d}</option>)}
+          <select
+            id="difficulty"
+            value={difficulty}
+            onChange={(e) => setDifficulty(e.target.value as Difficulty)}
+          >
+            {DIFFICULTIES.map((d) => (
+              <option key={d} value={d}>{d}</option>
+            ))}
           </select>
         </div>
         <div className="form-group">
           <label htmlFor="prepMinutes">Prep Time (minutes)</label>
-          <input id="prepMinutes" type="number" value={prepMinutes} onChange={(e) => setPrepMinutes(e.target.value)} aria-invalid={!!errors.prepMinutes} />
+          <input
+            id="prepMinutes"
+            type="number"
+            value={prepMinutes}
+            onChange={(e) => setPrepMinutes(e.target.value)}
+            aria-invalid={!!errors.prepMinutes}
+          />
           {errors.prepMinutes && <p role="alert" className="field-error">{errors.prepMinutes}</p>}
         </div>
       </div>
 
       <div className="form-group">
         <label htmlFor="servings">Servings</label>
-        <input id="servings" type="number" value={servings} onChange={(e) => setServings(e.target.value)} aria-invalid={!!errors.servings} />
+        <input
+          id="servings"
+          type="number"
+          value={servings}
+          onChange={(e) => setServings(e.target.value)}
+          aria-invalid={!!errors.servings}
+        />
         {errors.servings && <p role="alert" className="field-error">{errors.servings}</p>}
       </div>
 
@@ -92,34 +126,74 @@ export default function RecipeForm({ initialData, onSubmit, submitLabel = 'Save'
         <legend>Ingredients</legend>
         {ingredients.map((ing, i) => (
           <div key={i} className="dynamic-row">
-            <input type="text" placeholder="Quantity (e.g. 200g)" value={ing.quantity}
+            <input
+              type="text"
+              placeholder="Quantity (e.g. 200g)"
+              value={ing.quantity}
               onChange={(e) => updateIngredient(i, 'quantity', e.target.value)}
-              style={{ flex: 1 }} aria-label={`Ingredient ${i + 1} quantity`} />
-            <input type="text" placeholder="Name (e.g. Flour)" value={ing.name}
+              style={{ flex: 1 }}
+              aria-label={`Ingredient ${i + 1} quantity`}
+            />
+            <input
+              type="text"
+              placeholder="Name (e.g. Flour)"
+              value={ing.name}
               onChange={(e) => updateIngredient(i, 'name', e.target.value)}
-              style={{ flex: 2 }} aria-label={`Ingredient ${i + 1} name`} />
-            <button type="button" onClick={() => removeIngredient(i)} disabled={ingredients.length === 1} className="remove-btn">✕</button>
+              style={{ flex: 2 }}
+              aria-label={`Ingredient ${i + 1} name`}
+            />
+            <button
+              type="button"
+              onClick={() => removeIngredient(i)}
+              disabled={ingredients.length === 1}
+              className="remove-btn"
+            >
+              ✕
+            </button>
           </div>
         ))}
         {errors.ingredients && <p role="alert" className="field-error">{errors.ingredients}</p>}
-        <button type="button" onClick={addIngredient} className="add-row-btn">+ Add Ingredient</button>
+        <button type="button" onClick={addIngredient} className="add-row-btn">
+          + Add Ingredient
+        </button>
       </fieldset>
 
       <fieldset>
         <legend>Steps</legend>
         {steps.map((step, i) => (
           <div key={i} className="dynamic-row">
-            <span style={{ padding: '0.5rem 0.25rem', fontWeight: 600, color: '#64748b' }}>{i + 1}.</span>
-            <textarea value={step} onChange={(e) => updateStep(i, e.target.value)} rows={2}
-              style={{ flex: 1 }} aria-label={`Step ${i + 1}`} />
-            <button type="button" onClick={() => removeStep(i)} disabled={steps.length === 1} className="remove-btn">✕</button>
+            <span style={{ padding: '0.5rem 0.25rem', fontWeight: 600, color: '#64748b' }}>
+              {i + 1}.
+            </span>
+            <textarea
+              value={step}
+              onChange={(e) => updateStep(i, e.target.value)}
+              rows={2}
+              style={{ flex: 1 }}
+              aria-label={`Step ${i + 1}`}
+            />
+            <button
+              type="button"
+              onClick={() => removeStep(i)}
+              disabled={steps.length === 1}
+              className="remove-btn"
+            >
+              ✕
+            </button>
           </div>
         ))}
         {errors.steps && <p role="alert" className="field-error">{errors.steps}</p>}
-        <button type="button" onClick={addStep} className="add-row-btn">+ Add Step</button>
+        <button type="button" onClick={addStep} className="add-row-btn">
+          + Add Step
+        </button>
       </fieldset>
 
-      <button type="submit" disabled={hasErrors} className="btn btn-primary" style={{ width: '100%', padding: '0.8rem', fontSize: '1rem', marginTop: '0.5rem' }}>
+      <button
+        type="submit"
+        disabled={hasErrors}
+        className="btn btn-primary"
+        style={{ width: '100%', padding: '0.8rem', fontSize: '1rem', marginTop: '0.5rem' }}
+      >
         {submitLabel}
       </button>
     </form>

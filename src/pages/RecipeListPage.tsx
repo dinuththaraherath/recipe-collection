@@ -18,15 +18,23 @@ export default function RecipeListPage() {
     setError(null);
     recipeService
       .getRecipes()
-      .then((data) => { if (!cancelled) setRecipes(data); })
-      .catch((e: Error) => { if (!cancelled) setError(e.message); })
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
+      .then((data) => {
+        if (!cancelled) setRecipes(data);
+      })
+      .catch((e: Error) => {
+        if (!cancelled) setError(e.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [setRecipes]);
 
-  const filtered = recipes.filter((r) =>
-    r.title.toLowerCase().includes(search.toLowerCase())
-  );
+  const filtered = (recipes || [])
+    .filter(Boolean)
+    .filter((r) => r.title.toLowerCase().includes(search.toLowerCase()));
 
   if (loading) return <LoadingSpinner label="Loading recipes…" />;
   if (error) return <ErrorMessage message={error} />;
@@ -49,10 +57,11 @@ export default function RecipeListPage() {
         <EmptyState message="No recipes match your search." />
       ) : (
         <div className="recipe-grid">
-          {filtered.map((r) => <RecipeCard key={r.id} recipe={r} />)}
+          {filtered.map((r) => (
+            <RecipeCard key={r.id} recipe={r} />
+          ))}
         </div>
       )}
     </section>
   );
 }
-
