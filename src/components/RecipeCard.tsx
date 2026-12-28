@@ -6,8 +6,11 @@ const cuisineEmoji: Record<string, string> = {
   Japanese: '🍣', French: '🥖', Greek: '🥗', Chinese: '🥡', American: '🥞',
 };
 
-export default function RecipeCard({ recipe }: { recipe: Recipe }) {
-  const diffClass = `badge badge-${recipe.difficulty.toLowerCase()}`;
+export default function RecipeCard({recipe}:{recipe:Recipe}){
+if (!recipe){
+  return null;
+}
+ const diffClass = `badge badge-${recipe.difficulty.toLowerCase()}`;
   return (
     <article className="recipe-card">
       <div className="recipe-card-banner" aria-hidden="true">
@@ -19,4 +22,5 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
       </p>
     </article>
   );
+
 }
