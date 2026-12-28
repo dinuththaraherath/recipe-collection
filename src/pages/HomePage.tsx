@@ -16,14 +16,16 @@ export default function HomePage() {
 
   return (
     <section>
-      <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-        <h1>Welcome to Recipe Collection</h1>
-        <p>Browse, add, and manage your favourite recipes.</p>
+      <div className="hero">
+        <h1>🍽️ Recipe Collection</h1>
+        <p>Browse, add, and manage your favourite recipes from around the world.</p>
       </div>
-      
+
       <h2>Featured Recipes</h2>
-      {featured.length === 0 ? <p>Loading…</p> : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem' }}>
+      {featured.length === 0 ? (
+        <p>Loading…</p>
+      ) : (
+        <div className="recipe-grid">
           {featured.map((r) => <RecipeCard key={r.id} recipe={r} />)}
         </div>
       )}

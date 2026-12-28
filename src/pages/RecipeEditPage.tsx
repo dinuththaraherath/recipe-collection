@@ -20,8 +20,7 @@ export default function RecipeEditPage() {
     if (!id) return;
     if (existing) { setLoading(false); return; }
     setLoading(true);
-    recipeService
-      .getRecipeById(id)
+    recipeService.getRecipeById(id)
       .then(() => setLoading(false))
       .catch((e: Error) => { setError(e.message); setLoading(false); });
   }, [id, existing]);
@@ -39,8 +38,10 @@ export default function RecipeEditPage() {
 
   return (
     <section>
-      <h1>Edit Recipe</h1>
+      <h1>✏️ Edit Recipe</h1>
       <RecipeForm initialData={existing} onSubmit={handleUpdate} submitLabel="Save Changes" />
     </section>
   );
 }
+
+

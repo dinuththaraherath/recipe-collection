@@ -8,13 +8,13 @@ export default function Layout() {
     <div className="app">
       <header>
         <nav aria-label="Main navigation">
-          <Link to="/" style={{ fontWeight: 'bold', fontSize: '1.1rem' }}>Recipe Collection</Link>
+          <Link to="/" className="brand">🍽️ Recipe Collection</Link>
           <NavLink to="/recipes">Recipes</NavLink>
           {token ? (
             <>
-              <span style={{ marginLeft: 'auto', color: '#64748b' }}>Hi, {user}</span>
+              <span className="user-chip">Hi, {user}</span>
               <NavLink to="/recipes/new">Add Recipe</NavLink>
-              <button onClick={logout}>Logout</button>
+              <button onClick={logout} className="logout-btn">Logout</button>
             </>
           ) : (
             <NavLink to="/login" style={{ marginLeft: 'auto' }}>Login</NavLink>

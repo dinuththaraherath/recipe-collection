@@ -34,20 +34,25 @@ export default function RecipeListPage() {
   return (
     <section>
       <h1>All Recipes</h1>
-      <div style={{ marginBottom: '1.5rem' }}>
-        <label htmlFor="search" style={{ marginRight: '0.5rem' }}>Search by title:</label>
-        <input id="search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} style={{ padding: '0.5rem', width: '100%', maxWidth: '300px' }} />
+      <div className="search-bar">
+        <label htmlFor="search">Search by title</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="e.g. Chicken, Pasta…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
-      
+
       {filtered.length === 0 ? (
         <EmptyState message="No recipes match your search." />
       ) : (
-      <div className="recipe-grid">
-          {filtered.map((r) => (
-            <RecipeCard key={r.id} recipe={r} />
-          ))}
+        <div className="recipe-grid">
+          {filtered.map((r) => <RecipeCard key={r.id} recipe={r} />)}
         </div>
       )}
     </section>
   );
 }
+

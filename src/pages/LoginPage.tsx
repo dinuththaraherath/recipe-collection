@@ -22,36 +22,36 @@ export default function LoginPage() {
   }
 
   return (
-    <section>
-      <h1>Login</h1>
-      <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '300px' }}>
-        <div>
-          <label htmlFor="username" style={{ display: 'block' }}>Username</label>
+    <section className="login-page">
+      <h1>🔐 Login</h1>
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="form-group">
+          <label htmlFor="username">Username</label>
           <input
             id="username"
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             autoComplete="username"
-            style={{ width: '100%', padding: '0.5rem' }}
           />
         </div>
-        <div>
-          <label htmlFor="password" style={{ display: 'block' }}>Password</label>
+        <div className="form-group">
+          <label htmlFor="password">Password</label>
           <input
             id="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
-            style={{ width: '100%', padding: '0.5rem' }}
           />
         </div>
-        {error && <p role="alert" style={{ color: 'crimson', margin: 0 }}>{error}</p>}
-        <button type="submit" style={{ padding: '0.5rem', cursor: 'pointer' }}>Log in</button>
+        {error && <p role="alert" className="field-error">{error}</p>}
+        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
+          Log in
+        </button>
       </form>
-      <p style={{ fontSize: '0.85em', opacity: 0.7, marginTop: '1rem' }}>
-        Demo login — any username (min 2 chars) and password (min 4 chars) works.
+      <p style={{ fontSize: '0.82em', opacity: 0.65, marginTop: '1rem', textAlign: 'center' }}>
+        Demo login — any username (≥2 chars) and password (≥4 chars) works.
       </p>
     </section>
   );

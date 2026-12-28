@@ -16,7 +16,7 @@ export default function RecipeCreatePage() {
 
   return (
     <section>
-      <h1>Add a New Recipe</h1>
+      <h1>➕ Add a New Recipe</h1>
       <RecipeForm onSubmit={handleCreate} submitLabel="Create Recipe" />
     </section>
   );

@@ -7,6 +7,11 @@ import ConfirmDialog from '../components/ConfirmDialog';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 
+const cuisineEmoji: Record<string, string> = {
+  Italian: '🍝', Indian: '🍛', Thai: '🍜', Mexican: '🌮',
+  Japanese: '🍣', French: '🥖', Greek: '🥗', Chinese: '🥡', American: '🥞',
+};
+
 export default function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -45,31 +50,36 @@ export default function RecipeDetailPage() {
   if (!recipe) return <ErrorMessage message="Recipe not found" />;
 
   return (
-    <article style={{ maxWidth: '700px', margin: '0 auto' }}>
-      <h1>{recipe.title}</h1>
-      <p style={{ color: '#666' }}>
-        {recipe.cuisine} · {recipe.difficulty} · {recipe.prepMinutes} min · serves {recipe.servings}
-      </p>
+    <article className="detail-page">
+      <div className="detail-hero">
+        <div className="detail-emoji" aria-hidden="true">
+          {cuisineEmoji[recipe.cuisine] ?? '🍽️'}
+        </div>
+        <h1>{recipe.title}</h1>
+        <p className="detail-meta">
+          {recipe.cuisine} · <span className={`badge badge-${recipe.difficulty.toLowerCase()}`}>{recipe.difficulty}</span> · {recipe.prepMinutes} min · serves {recipe.servings}
+        </p>
+      </div>
 
       <h2>Ingredients</h2>
-      <ul>
+      <ul className="ingredient-list">
         {recipe.ingredients.map((ing, i) => (
-          <li key={i}>{ing.quantity} {ing.name}</li>
+          <li key={i}><strong>{ing.quantity}</strong> {ing.name}</li>
         ))}
       </ul>
 
       <h2>Steps</h2>
-      <ol>
+      <ol className="step-list">
         {recipe.steps.map((step, i) => <li key={i}>{step}</li>)}
       </ol>
 
       {token && (
-        <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem' }}>
-          <Link to={`/recipes/${recipe.id}/edit`} style={{ padding: '0.5rem 1rem', border: '1px solid #333', borderRadius: '4px', textDecoration: 'none', color: 'inherit' }}>
-            Edit
+        <div className="detail-actions">
+          <Link to={`/recipes/${recipe.id}/edit`} className="btn btn-primary">
+            ✏️ Edit
           </Link>
-          <button onClick={() => setShowConfirm(true)} style={{ padding: '0.5rem 1rem', background: 'crimson', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-            Delete
+          <button onClick={() => setShowConfirm(true)} className="btn btn-danger">
+            🗑️ Delete
           </button>
         </div>
       )}
