@@ -2,10 +2,9 @@
 
 **Module:** 5COSC026W Advanced Client-Side Development  
 **Domain:** Recipe Collection  
-**Student:** [Your Name] — [Your Student ID]
-
-**Live Demo:** https://YOURUSERNAME.github.io/recipe-collection/  
-**Repository:** https://github.com/YOURUSERNAME/recipe-collection
+**Student:**H.J.M.D.U.Herath
+**Live Demo:** https://dinuththaraherath.github.io/recipe-collection/  
+**Repository:** https://github.com/dinuththaraherath/recipe-collection
 
 ---
 
